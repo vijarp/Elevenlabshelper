@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://api.elevenlabs.io;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElevenLabs TTS</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">ElevenLabs TTS</div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="generate">Generate</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- Generate tab -->
+      <section id="tab-generate" class="panel">
+        <label class="label">Rich Text (we’ll extract plain text)</label>
+        <div id="editor" class="editor" contenteditable="true" spellcheck="true">
+          Type here...
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="label">Voice ID</label>
+            <input id="voiceId" class="input" placeholder="e.g. 21m00Tcm4TlvDq8ikWAM" />
+          </div>
+
+          <div class="field">
+            <label class="label">API Key (optional here if saved in Settings)</label>
+            <input id="apiKey" class="input" placeholder="xi-..." />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" class="btn btn-primary">Generate MP3</button>
+          <div id="status" class="status"></div>
+        </div>
+      </section>
+
+      <!-- Settings tab -->
+      <section id="tab-settings" class="panel hidden">
+        <h2 class="h2">Settings</h2>
+
+        <label class="label">Saved ElevenLabs API Key</label>
+        <div class="row">
+          <input id="savedApiKey" class="input" placeholder="xi-..." />
+          <button id="saveKeyBtn" class="btn">Save</button>
+        </div>
+
+        <p class="muted">
+          Tip: Keep the Generate tab API Key empty to use the saved key.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>
